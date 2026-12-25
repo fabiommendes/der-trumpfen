@@ -95,7 +95,7 @@
   <header class="lattice">
     <div class="wrap">
       <p>
-        Der Trumpf <em>também conhecido como foda-se</em> é um jogo de vazas. O objetivo
+        Der Trumpfen <em>também conhecido como foda-se</em> é um jogo de vazas. O objetivo
         em cada rodada é ganhar o número de vazas que você apostou.
       </p>
       <div class="cards"><Fan /></div>
