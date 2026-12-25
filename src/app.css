@@ -1,0 +1,107 @@
+/* A caixa do baralho: azul treliçado do verso, branco da face, preto e vermelho dos naipes. */
+:root {
+  --blue: #1b3a94;
+  --blue-deep: #122a70;
+  --blue-soft: #dde5fa;
+  --ground: #e9eefa;
+  --face: #fff;
+  --ink: #141a33;
+  --ink-2: #4a5479;
+  --line: #c5cfe8;
+  --red: #c3122f;
+  --red-soft: #fde4e6;
+  --yellow: #f3c437;
+  --yellow-soft: #fdf1c5;
+
+  --sans: "Sofia Sans Variable", system-ui, sans-serif;
+  --cond: "Sofia Sans Condensed Variable", "Sofia Sans Variable", sans-serif;
+  --gothic: "Grenze Gotisch Variable", serif;
+
+  --radius: 10px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --lift: 0 1px 2px rgb(18 42 112 / 0.12), 0 6px 18px -8px rgb(18 42 112 / 0.3);
+  --tabbar: 0px;
+
+  /* Treliça do verso das cartas. */
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23fff'%3E%3Cpath d='M0 14 14 0l14 14-14 14z' stroke-opacity='.2'/%3E%3Cpath d='M8 14l6-6 6 6-6 6z' stroke-opacity='.13'/%3E%3Cpath d='M14 12.3 15.7 14 14 15.7 12.3 14z' fill='%23fff' fill-opacity='.26' stroke='none'/%3E%3Ccircle r='1.6' fill='%23fff' fill-opacity='.26' stroke='none'/%3E%3Ccircle cx='28' r='1.6' fill='%23fff' fill-opacity='.26' stroke='none'/%3E%3Ccircle cy='28' r='1.6' fill='%23fff' fill-opacity='.26' stroke='none'/%3E%3Ccircle cx='28' cy='28' r='1.6' fill='%23fff' fill-opacity='.26' stroke='none'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--blue);
+  scrollbar-color: var(--ink-2) var(--ground);
+}
+body { min-height: 100dvh; font-variant-numeric: tabular-nums; }
+::selection { background: var(--yellow); color: var(--ink); }
+
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+
+button, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.on-blue :focus-visible { outline-color: var(--yellow); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--line);
+  background: var(--face);
+  font-weight: 650;
+  line-height: 1.2;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s var(--ease);
+}
+@media (hover: hover) { .btn:hover { border-color: var(--blue); } }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+@media (hover: hover) { .btn.primary:hover { background: var(--blue-deep); } }
+.btn.quiet { background: none; border-color: transparent; color: var(--blue); padding-inline: 0.6rem; }
+@media (hover: hover) { .btn.quiet:hover { background: var(--blue-soft); } }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius);
+  transition: background 0.15s;
+}
+@media (hover: hover) { .icon-btn:hover:not(:disabled) { background: rgb(27 58 148 / 0.1); } }
+@media (hover: hover) { .on-blue .icon-btn:hover:not(:disabled) { background: rgb(255 255 255 / 0.16); } }
+.icon-btn:disabled { opacity: 0.35; }
+
+.lattice { background: var(--lattice) center, var(--blue); }
+.neg { color: var(--red); }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
